@@ -1,6 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import crypto from "crypto";
+import context7Config from "./context7.config.cjs";
 
 /** @type {import('next').NextConfig} */
 
@@ -61,6 +62,10 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "DENY" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Link",
+            value: `<${context7Config.CONTEXT7_ASK_ENDPOINT}>; rel="search"; type="text/plain"; title="Search cineblock.in"`,
+          },
           // preload requires submission to https://hstspreload.org — cineblock.in has been submitted
           { key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains; preload" },
         ],
