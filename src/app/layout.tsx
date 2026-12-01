@@ -4,6 +4,7 @@ import { MovieListsProvider } from "@/hooks/useMovieLists";
 import ConvexClientProvider from "@/components/ConvexClientProvider";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import { ConvexAuthNextjsServerProvider } from "@convex-dev/auth/nextjs/server";
+import context7Config from "../../context7.config.cjs";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,6 +26,9 @@ export const metadata: Metadata = {
   authors: [{ name: "CineBlock" }],
   creator: "CineBlock",
   publisher: "CineBlock",
+  other: {
+    "context7-site-verification": context7Config.CONTEXT7_SITE_KEY,
+  },
   robots: {
     index: true,
     follow: true,
@@ -101,6 +105,12 @@ export default function RootLayout({
           />
         </head>
         <body className="theme-glass min-h-screen bg-bg antialiased" suppressHydrationWarning>
+          <blockquote data-context7-ask="true" aria-hidden="true" className="sr-only">
+            <h2>Search</h2>
+            <p>
+              This site has a search endpoint: {context7Config.CONTEXT7_ASK_ENDPOINT}&amp;query=&lt;URL-encoded question&gt;. It returns documentation that answers the question, with a source link for each part. No API key is needed. If nothing matches, it says so.
+            </p>
+          </blockquote>
           <ConvexClientProvider>
             <ToastProvider>
               <BlockModalProvider>
